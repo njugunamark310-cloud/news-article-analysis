@@ -1,0 +1,27 @@
+# News  Article Analysis
+
+# This program analyzes a news article
+# by examining its words, paragraphs, and sentences.
+
+def count_specific_word(text, search_word):
+    count = text.lower().count(search_word.lower())
+    return count
+
+sample_text = "Apple pie is decisions. Apple pie is popular."
+
+result = count_specific_word(sample_text, "apple")
+
+print(result)
+
+# Function to identify the most common word
+def identify_most_common_word(text):
+    words = text.lower().split()
+
+    word_frequency = {}
+
+    for word in words:
+        if word in word_frequency:
+            word_frequency[word] += 1
+        else:
+            word_frequency[word] = 1
+
