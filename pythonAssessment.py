@@ -76,3 +76,14 @@ print("Most common word:", identify_most_common_word(article))
 print("Average word length:", calculate_average_word_length(article))
 print("Number of paragraphs:", count_paragraphs(article))
 print("Number of sentences:", count_sentences(article))
+
+# Interactive word search using a while loop
+while True:
+    search_word = input("\nEnter a word to search (or 'quit' to stop): ")
+
+    if search_word.lower() == "quit":
+        print("Analysis finished.")
+        break
+    else:
+        count = count_specific_word(article, search_word)
+        print(f"The word '{search_word}' appears {count} times.")
