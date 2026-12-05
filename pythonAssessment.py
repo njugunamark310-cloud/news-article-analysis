@@ -60,5 +60,27 @@ def count_paragraphs(text):
 
     return len(paragraphs)
 
+sample_text = "First paragraph.\n\nSecond paragraph.\n\nThird paragraph."
+
+result = count_paragraphs(sample_text)
+
+print(result)
+
+# Function to count sentences 
+def count_sentences(text):
+    count = 0
+
+    for charecter in text:
+        if charecter in ".!?":
+            count += 1
+
+    return count
+
+sample_text = "Python is interesting. I enjoy learning it! Do you?"
+
+result = count_sentences(sample_text)
+
+print(result)
+
 
 
