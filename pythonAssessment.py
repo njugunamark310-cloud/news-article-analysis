@@ -71,26 +71,28 @@ def count_sentences(text):
     return len(endings)
 
 
+
 # based from the news_article.txt
-with open("news_article.txt", "r", encoding="utf-8") as file:
-    article = file.read()
+if __name__ == "__main__":
+    with open("news_article.txt", "r", encoding="utf-8") as file:
+        article = file.read()
 
-print("Most common word:", identify_most_common_word(article))
-print("Average word length:", calculate_average_word_length(article))
-print("Number of paragraphs:", count_paragraphs(article))
-print("Number of sentences:", count_sentences(article))
+    print("Most common word:", identify_most_common_word(article))
+    print("Average word length:", calculate_average_word_length(article))
+    print("Number of paragraphs:", count_paragraphs(article))
+    print("Number of sentences:", count_sentences(article))
 
-# Interactive word search using a while loop
-while True:
-    search_word = input("\nEnter a word to search (or 'quit' to stop): ")
+    # Interactive word search using a while loop
+    while True:
+        search_word = input("\nEnter a word to search (or 'quit' to stop): ")
 
-    if search_word.lower() == "quit":
-        print("Analysis finished.")
-        break
-    else:
-        count = count_specific_word(article, search_word)
+        if search_word.lower() == "quit":
+            print("Analysis finished.")
+            break
+        else:
+            count = count_specific_word(article, search_word)
 
-    if count == 1:
-        print(f"The word '{search_word}' appears once.")
-    else:
-        print(f"The word '{search_word}' appears {count} times.")
+            if count == 1:
+                print(f"The word '{search_word}' appears once.")
+            else:
+                print(f"The word '{search_word}' appears {count} times.")
