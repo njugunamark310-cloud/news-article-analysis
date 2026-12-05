@@ -35,4 +35,30 @@ result = identify_most_common_word(sample_text)
 
 print(result)
 
+# Function to calculate average word length
+def calculate_average_word_length(text):
+    words = text.split()
+
+    total_length = 0
+
+    for word in words:
+        total_length += len(word)
+
+    average_length = total_length / len(words)
+
+    return float(average_length)
+
+sample_text = "apple pie cake"
+
+result = calculate_average_word_length(sample_text)
+
+print(result)
+
+# Function to count paragraphs
+def count_paragraphs(text):
+    paragraphs = text.split("\n\n")
+
+    return len(paragraphs)
+
+
 
