@@ -71,3 +71,8 @@ def count_sentences(text):
 # based from the news_article.txt
 with open("news_article.txt", "r", encoding="utf-8") as file:
     article = file.read()
+
+print("Most common word:", identify_most_common_word(article))
+print("Average word length:", calculate_average_word_length(article))
+print("Number of paragraphs:", count_paragraphs(article))
+print("Number of sentences:", count_sentences(article))
