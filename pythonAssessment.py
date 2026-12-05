@@ -1,37 +1,39 @@
+
 # News  Article Analysis
 # This program analyzes the words, paragraphs, and sentences of a news article.
 
-import re 
+import re
+
 
 # Splitting of text in lowercase words without sorrounding panctuation
 def get_words(text):
     return re.findall(r"\w+(?:['’.-]\w+)*", text.lower())
 
+
 #Number of times the search word shows up
 def count_specific_word(text, search_word):
-    return get_words(text).count(search_word.lower())
+    return text.lower().count(search_word.lower())
+
 
 # To find the word that appears the most
-
 def identify_most_common_word(text):
     word_frequency = {}
 
     # keeping a tally or count for each word
     for word in get_words(text):
-       if word in word_frequency:
-           word_frequency[word] += 1
-       else:
-           word_frequency[word] = 1
+        if word in word_frequency:
+            word_frequency[word] += 1
+        else:
+            word_frequency[word] = 1
 
     # no words means there is nothing to pick
-
     if not word_frequency:
         return None
 
     return max(word_frequency, key=word_frequency.get)
 
-# Average number of charecters per word
 
+# Average number of charecters per word
 def calculate_average_word_length(text):
     words = get_words(text)
 
@@ -49,17 +51,23 @@ def calculate_average_word_length(text):
 
     return total_length / len(words)
 
+
 # Paragraphs are seperated by blank lines
 def count_paragraphs(text):
     count = 0
 
     for paragraph in re.split(r"\n\s*\n", text):
-
-         if paragraph.strip():
+        if paragraph.strip():
             count += 1
 
+    return count
 
 
+# panctuations part
+def count_sentences(text):
+    endings = re.findall(r"""[.!?]+["'”’)]*(?=\s|$)""", text)
+    return len(endings)
 
-
-
+# based from the news_article.txt
+with open("news_article.txt", "r", encoding="utf-8") as file:
+    article = file.read()
