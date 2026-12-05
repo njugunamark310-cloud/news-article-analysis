@@ -35,6 +35,30 @@ def identify_most_common_word(text):
 def calculate_average_word_length(text):
     words = get_words(text)
 
+    # avoids dividing by zero on empty text
+    if not words:
+        return 0.0
+
+    total_length = 0
+    index = 0
+
+    # part for going through the words one by one and their lengths
+    while index < len(words):
+        total_length += len(words[index])
+        index += 1
+
+    return total_length / len(words)
+
+# Paragraphs are seperated by blank lines
+def count_paragraphs(text):
+    count = 0
+
+    for paragraph in re.split(r"\n\s*\n", text):
+
+         if paragraph.strip():
+            count += 1
+
+
 
 
 
