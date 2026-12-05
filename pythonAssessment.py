@@ -1,20 +1,17 @@
 # News  Article Analysis
+# This program analyzes the words, paragraphs, and sentences of a news article.
 
-# This program analyzes a news article
-# by examining its words, paragraphs, and sentences.
 import re 
 
+# Splitting of text in lowercase words without sorrounding panctuation
+def get_words(text):
+    return re.findall(r"\w+(?:['’.-]\w+)*", text.lower())
 
-
+#Number of times the search word shows up
 def count_specific_word(text, search_word):
-    count = text.lower().count(search_word.lower())
-    return count
+    return get_words(text).count(search_word.lower())
 
-sample_text = "Apple pie is decisions. Apple pie is popular."
 
-result = count_specific_word(sample_text, "apple")
-
-print(result)
 
 # Function to identify the most common word
 def identify_most_common_word(text):
