@@ -63,10 +63,13 @@ def count_paragraphs(text):
     return count
 
 
+
 # panctuations part
 def count_sentences(text):
+    text = re.sub(r"\b(?:Inc|Dr|Mr|Mrs|Ms)\.", "", text)
     endings = re.findall(r"""[.!?]+["'”’)]*(?=\s|$)""", text)
     return len(endings)
+
 
 # based from the news_article.txt
 with open("news_article.txt", "r", encoding="utf-8") as file:
@@ -86,4 +89,8 @@ while True:
         break
     else:
         count = count_specific_word(article, search_word)
+
+    if count == 1:
+        print(f"The word '{search_word}' appears once.")
+    else:
         print(f"The word '{search_word}' appears {count} times.")
