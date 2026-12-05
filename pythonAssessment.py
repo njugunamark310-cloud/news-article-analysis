@@ -2,6 +2,9 @@
 
 # This program analyzes a news article
 # by examining its words, paragraphs, and sentences.
+import re 
+
+
 
 def count_specific_word(text, search_word):
     count = text.lower().count(search_word.lower())
