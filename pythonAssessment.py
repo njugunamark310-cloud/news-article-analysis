@@ -23,5 +23,19 @@ def identify_most_common_word(text):
        else:
            word_frequency[word] = 1
 
+    # no words means there is nothing to pick
+
+    if not word_frequency:
+        return None
+
+    return max(word_frequency, key=word_frequency.get)
+
+# Average number of charecters per word
+
+def calculate_average_word_length(text):
+    words = get_words(text)
+
+
+
 
 
