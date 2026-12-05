@@ -25,3 +25,14 @@ def identify_most_common_word(text):
         else:
             word_frequency[word] = 1
 
+    most_common_word = max(word_frequency, key=word_frequency.get)
+
+    return most_common_word
+
+sample_text = "apple pie apple cake apple"
+
+result = identify_most_common_word(sample_text)
+
+print(result)
+
+
