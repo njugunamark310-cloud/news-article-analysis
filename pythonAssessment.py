@@ -60,10 +60,14 @@ def count_paragraphs(text):
 
 
 
-# panctuations part
+# Punctuation part
 def count_sentences(text):
     text = re.sub(r"\b(?:Inc|Dr|Mr|Mrs|Ms)\.", "", text)
     endings = re.findall(r"""[.!?]+["'”’)]*(?=\s|$)""", text)
+
+    if not endings:
+        return 1
+
     return len(endings)
 
 
