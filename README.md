@@ -1,12 +1,12 @@
-News Article Analysis
+## News Article Analysis
 
-Project Overview
+ ## Project Overview
 
 This project is a Python program that analyzes a news article and extracts useful information from its content.
 
 The program uses Python functions and regular expressions to examine words, paragraphs, and sentences.
 
-Features
+## Features
 
 Specific Word Count: Counts how many times a chosen word appears in the article.
 
@@ -20,7 +20,7 @@ Sentence Count: Counts sentence-ending punctuation.
 
 Interactive Word Search: Allows users to search for multiple words until they choose to quit.
 
-Technologies Used
+## Technologies Used
 
 Python 3
 
@@ -30,11 +30,12 @@ Regular Expressions (re module)
 
 
 news-article-analysis/
+
 ├── pythonAssessment.py
 ├── news_article.txt
 └── README.md
 
-How to Run
+## How to Run
 
 Clone the repository.
 
