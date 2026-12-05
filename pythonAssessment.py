@@ -52,15 +52,11 @@ def calculate_average_word_length(text):
     return total_length / len(words)
 
 
+
 # Paragraphs are seperated by blank lines
 def count_paragraphs(text):
-    count = 0
-
-    for paragraph in re.split(r"\n\s*\n", text):
-        if paragraph.strip():
-            count += 1
-
-    return count
+    paragraphs = re.split(r"\n\s*\n", text)
+    return len(paragraphs)
 
 
 
