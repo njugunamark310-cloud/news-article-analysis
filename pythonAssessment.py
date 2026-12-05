@@ -15,5 +15,13 @@ def count_specific_word(text, search_word):
 
 def identify_most_common_word(text):
     word_frequency = {}
-    
+
+    # keeping a tally or count for each word
+    for word in get_words(text):
+       if word in word_frequency:
+           word_frequency[word] += 1
+       else:
+           word_frequency[word] = 1
+
+
 
