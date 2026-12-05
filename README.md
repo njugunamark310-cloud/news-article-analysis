@@ -26,7 +26,8 @@ Python 3
 
 Regular Expressions (re module)
 
-Project Files
+## Project Files
+
 
 news-article-analysis/
 ├── pythonAssessment.py
